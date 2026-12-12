@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:tools="http://schemas.android.com/tools"
+    xmlns:android="http://schemas.android.com/apk/res/android">
+    <item
+        android:id="@+id/filterFragment"
+        android:icon="@drawable/ic_filter"
+        android:title="Фильтр"
+        tools:ignore="HardcodedText" />
+    <item
+        android:id="@+id/filmListFragment"
+        android:icon="@drawable/ic_list"
+        android:title="Фильмы"
+        tools:ignore="HardcodedText" />
+</menu>

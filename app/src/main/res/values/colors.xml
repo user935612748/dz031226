@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <color name="cinema_primary">#FF5E35B1</color>
+    <color name="cinema_primary_dark">#FF311B92</color>
+    <color name="cinema_splash_bg">#FF1A1B2E</color>
+    <color name="cinema_accent">#FFFF9800</color>
+
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
+</resources>

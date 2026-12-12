@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/nav_graph"
+    app:startDestination="@id/filterFragment">
+
+    <fragment
+        android:id="@+id/filterFragment"
+        android:name="com.example.dz031226.ui.filter.FilterFragment"
+        android:label="Фильтр">
+        <action
+            android:id="@+id/action_filter_to_list"
+            app:destination="@id/filmListFragment"
+            app:launchSingleTop="true"
+            app:popUpTo="@id/filterFragment"
+            app:popUpToInclusive="true" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/filmListFragment"
+        android:name="com.example.dz031226.ui.list.FilmListFragment"
+        android:label="Фильмы">
+        <argument
+            android:name="year"
+            app:argType="integer"
+            android:defaultValue="-1" />
+        <argument
+            android:name="ratingFrom"
+            app:argType="integer"
+            android:defaultValue="-1" />
+        <argument
+            android:name="ratingTo"
+            app:argType="integer"
+            android:defaultValue="-1" />
+        <!-- + поиск -->
+        <argument
+            android:name="keyword"
+            app:argType="string"
+            android:defaultValue="" />
+        <action
+            android:id="@+id/action_list_to_detail"
+            app:destination="@id/detailFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/detailFragment"
+        android:name="com.example.dz031226.ui.detail.DetailFragment"
+        android:label="Детали">
+        <argument
+            android:name="filmId"
+            app:argType="integer"
+            android:defaultValue="0" />
+    </fragment>
+</navigation>
