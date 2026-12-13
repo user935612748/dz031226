@@ -2,7 +2,20 @@
 <navigation xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:id="@+id/nav_graph"
-    app:startDestination="@id/filterFragment">
+    app:startDestination="@id/welcomeFragment">
+
+    <fragment
+        android:id="@+id/welcomeFragment"
+        android:name="com.example.dz031226.ui.welcome.WelcomeFragment"
+        android:label="Добро пожаловать">
+        <action
+            android:id="@+id/action_welcome_to_filter"
+            app:destination="@id/filterFragment"
+            app:enterAnim="@android:anim/fade_in"
+            app:exitAnim="@android:anim/fade_out"
+            app:popUpTo="@id/welcomeFragment"
+            app:popUpToInclusive="true" />
+    </fragment>
 
     <fragment
         android:id="@+id/filterFragment"
@@ -20,23 +33,9 @@
         android:id="@+id/filmListFragment"
         android:name="com.example.dz031226.ui.list.FilmListFragment"
         android:label="Фильмы">
-        <argument
-            android:name="year"
-            app:argType="integer"
-            android:defaultValue="-1" />
-        <argument
-            android:name="ratingFrom"
-            app:argType="integer"
-            android:defaultValue="-1" />
-        <argument
-            android:name="ratingTo"
-            app:argType="integer"
-            android:defaultValue="-1" />
-        <!-- + поиск -->
-        <argument
-            android:name="keyword"
-            app:argType="string"
-            android:defaultValue="" />
+        <argument android:name="year"       app:argType="integer" android:defaultValue="-1" />
+        <argument android:name="ratingFrom" app:argType="integer" android:defaultValue="-1" />
+        <argument android:name="ratingTo"   app:argType="integer" android:defaultValue="-1" />
         <action
             android:id="@+id/action_list_to_detail"
             app:destination="@id/detailFragment" />

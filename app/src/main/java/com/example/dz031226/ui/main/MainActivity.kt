@@ -1,6 +1,7 @@
 package com.example.dz031226.ui.main
 
 import android.os.Bundle
+import android.view.View
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
 import androidx.navigation.fragment.NavHostFragment
@@ -28,11 +29,23 @@ class MainActivity : AppCompatActivity() {
         setSupportActionBar(binding.toolbar)
 
         val appBarConfiguration = AppBarConfiguration(
-            setOf(R.id.filterFragment, R.id.filmListFragment)
+            setOf(
+                R.id.welcomeFragment,
+                R.id.filterFragment,
+                R.id.filmListFragment
+            )
         )
 
         setupActionBarWithNavController(navController, appBarConfiguration)
         binding.bottomNavigationView.setupWithNavController(navController)
+
+        navController.addOnDestinationChangedListener { _, destination, _ ->
+            val isWelcome = destination.id == R.id.welcomeFragment
+            binding.bottomNavigationView.visibility =
+                if (isWelcome) View.GONE else View.VISIBLE
+            binding.toolbar.visibility =
+                if (isWelcome) View.GONE else View.VISIBLE
+        }
     }
 
     override fun onSupportNavigateUp(): Boolean {
